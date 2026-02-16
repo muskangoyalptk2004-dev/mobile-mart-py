@@ -1,0 +1,87 @@
+"""from tkinter import *
+from PIL import Image,ImageTk
+import ttkbootstrap as tb
+from customers import cuswin
+from product import prowin
+from Billing import billwin
+from stock2 import stock_report_window
+from finance1 import finwin
+from manageord import ordwin
+
+def dashfn():
+    dash = Toplevel()
+    dash.state('zoomed')
+    dash.title('mob dashboard')
+
+    bgimg = Image.open('images/color.jpg')
+    bgimg = bgimg.resize((1400,800))
+    bgimg = ImageTk.PhotoImage(bgimg)
+    bglabel = Label(dash,image = bgimg)
+    bglabel.place(x=0,y=0)
+
+    l = tb.LabelFrame(dash,text=' Mobile Dashboard',width=300,height=500,bootstyle='primary',padding=70)
+    l.pack(padx=40,pady=40,fill='y')     
+
+    def show_total_products():
+        try:
+            connection.cur.execute("SELECT COUNT(*) FROM product")
+            total = connection.cur.fetchone()[0]  
+            # fetchone
+            # [0] single row fetch
+        except Exception as e:
+            print(e)
+            messagebox.showerror("Database Error", "Unable to fetch product count", parent=bash)
+            return
+
+    
+
+    tb.Label(dash, text="📦 Total Products Entered", font=('Arial', 18, 'bold'), background='mint cream').pack(pady=10)
+    tb.Label(dash, text=f"{total}", font=('Arial', 30), foreground='green', background='mint cream').pack()
+    # bash.mainloop()
+
+# 👉 Call the function directly — opens popup on startup
+    show_total_products()
+
+    def show_customers():
+        try:
+            connection.cur.execute("SELECT COUNT(*) FROM customers")
+            total1 = connection.cur.fetchone()[0]
+        except Exception as e:
+            print(e)
+            messagebox.showerror("Database Error", "Unable to fetch customer count", parent=bash)
+            return
+
+    button = Button(dash,text="📦 Total Products Customers", font=('Arial', 18, 'bold'))
+    button.place(x=20,y=50)
+    label = Label(dash,text=f"{total1}")
+    label.place(x=30,y=70)
+
+    show_customers()
+
+
+    btn1  = tb.Button(l,text='Product Management',width=35,bootstyle='info',padding=(10,10),command=prowin)
+    btn1.pack(pady=10)
+
+    btn2=tb.Button(l,text='Stock Management',width=35,padding=(10,10),bootstyle='dark',command=stock_report_window)
+    btn2.pack(pady=10)
+
+    btn3 = Button(l,text='Finance Management',width=33,height=2,command=finwin)
+    btn3.pack(pady=10)
+
+    btn4 = tb.Button(l,text='Order And Cart Viewer',padding=(10,10),bootstyle='secondary',width=35,command=ordwin)
+    btn4.pack(pady=10)
+
+
+    
+
+    btn6 = tb.Button(l,text='Payment and Billing',padding=(10,10),bootstyle='success',width=35,command=billwin)
+    btn6.pack(pady=10)
+
+    btn7 = tb.Button(l,text='Customer Management',padding=(10,10),bootstyle='danger',width=35,command=cuswin)
+    btn7.pack(pady=10)
+
+    btn8 = tb.Button(l,text='Exit',bootstyle='info',padding=(10,10),width=20,command=dash.destroy)
+    btn8.pack()
+
+    dash.mainloop()
+dashfn()"""
